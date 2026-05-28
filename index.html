@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Car Price Predictor</title>
+
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      text-align: center;
+      margin-top: 80px;
+      background: linear-gradient(135deg, #232526, #414345);
+      color: white;
+    }
+
+    .card {
+      background: white;
+      color: black;
+      padding: 30px;
+      width: 320px;
+      margin: auto;
+      border-radius: 12px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    }
+
+    input {
+      width: 90%;
+      padding: 12px;
+      margin: 10px 0;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      width: 95%;
+      padding: 12px;
+      background: #007BFF;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    button:hover {
+      background: #0056b3;
+    }
+
+    #result {
+      margin-top: 20px;
+      font-size: 18px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>Car Price Predictor</h1>
+
+  <div class="card">
+    <input id="year" placeholder="Year (e.g. 2018)">
+    <input id="mileage" placeholder="Mileage (e.g. 30000)">
+
+    <button onclick="predict()">Predict Price</button>
+
+    <div id="result"></div>
+  </div>
+
+  <script>
+    async function predict() {
+      const result = document.getElementById('result');
+      result.innerText = "Calculating...";
+
+      try {
+        const res = await fetch('http://127.0.0.1:5000/predict', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({
+            year: document.getElementById('year').value,
+            mileage: document.getElementById('mileage').value
+          })
+        });
+
+        const data = await res.json();
+        result.innerText = "Estimated Price: $" + data.price;
+
+      } catch (err) {
+        result.innerText = "Error connecting to backend.";
+      }
+    }
+  </script>
+
+</body>
+</html>
